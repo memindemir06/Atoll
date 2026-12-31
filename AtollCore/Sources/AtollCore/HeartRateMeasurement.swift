@@ -21,7 +21,7 @@ public enum HeartRatePacketError: Error, Equatable, Sendable {
 }
 
 /// Decoded Bluetooth SIG Heart Rate Measurement (UUID 0x2A37) packet.
-public struct HeartRateMeasurement: Equatable, Hashable, Sendable {
+public struct HeartRateMeasurement: Equatable, Hashable, Codable, Sendable {
     /// Heart rate in beats per minute (BPM).
     public let bpm: Int
 

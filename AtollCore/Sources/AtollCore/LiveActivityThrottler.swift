@@ -9,7 +9,7 @@ public enum LiveConnectionState: String, Codable, Hashable, Sendable {
 }
 
 /// Gatekeeper that prevents excessive ActivityKit updates while guaranteeing immediate
-/// delivery of important transitions (connection changes, HR zone shifts, or first reading).
+/// delivery of important transitions (connection changes, HR zone shifts, workout state changes, or first reading).
 public struct LiveActivityThrottler: Sendable {
     public let minimumInterval: TimeInterval
 
@@ -17,6 +17,7 @@ public struct LiveActivityThrottler: Sendable {
     private var lastBPM: Int?
     private var lastZone: HeartRateZone?
     private var lastConnectionState: LiveConnectionState?
+    private var lastStateSignature: String?
 
     public init(minimumInterval: TimeInterval = 1.0) {
         self.minimumInterval = max(0.0, minimumInterval)
@@ -28,17 +29,18 @@ public struct LiveActivityThrottler: Sendable {
         bpm: Int,
         zone: HeartRateZone,
         connectionState: LiveConnectionState,
+        stateSignature: String = "",
         now: Date = Date()
     ) -> Bool {
         // Always push the very first update.
         guard let lastPushDate else {
-            recordPush(bpm: bpm, zone: zone, connectionState: connectionState, now: now)
+            recordPush(bpm: bpm, zone: zone, connectionState: connectionState, stateSignature: stateSignature, now: now)
             return true
         }
 
-        // Always push immediately on connection state or HR zone changes.
-        if connectionState != lastConnectionState || zone != lastZone {
-            recordPush(bpm: bpm, zone: zone, connectionState: connectionState, now: now)
+        // Always push immediately on connection state, HR zone, or workout phase/set changes.
+        if connectionState != lastConnectionState || zone != lastZone || stateSignature != lastStateSignature {
+            recordPush(bpm: bpm, zone: zone, connectionState: connectionState, stateSignature: stateSignature, now: now)
             return true
         }
 
@@ -49,7 +51,7 @@ public struct LiveActivityThrottler: Sendable {
 
         // Enforce minimum interval between routine BPM updates.
         if now.timeIntervalSince(lastPushDate) >= minimumInterval {
-            recordPush(bpm: bpm, zone: zone, connectionState: connectionState, now: now)
+            recordPush(bpm: bpm, zone: zone, connectionState: connectionState, stateSignature: stateSignature, now: now)
             return true
         }
 
@@ -61,17 +63,20 @@ public struct LiveActivityThrottler: Sendable {
         lastBPM = nil
         lastZone = nil
         lastConnectionState = nil
+        lastStateSignature = nil
     }
 
     private mutating func recordPush(
         bpm: Int,
         zone: HeartRateZone,
         connectionState: LiveConnectionState,
+        stateSignature: String,
         now: Date
     ) {
         lastPushDate = now
         lastBPM = bpm
         lastZone = zone
         lastConnectionState = connectionState
+        lastStateSignature = stateSignature
     }
 }
