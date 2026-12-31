@@ -7,31 +7,86 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		AA0100000000000000000001 /* WorkoutUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0100000000000000000002; };
+		BC000000000000000000000C /* CoachSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC000000000000000000000C /* CoachSettings.swift */; };
+		BC000000000000000000000A /* CompanionViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC000000000000000000000A /* CompanionViews.swift */; };
+		BC0000000000000000000009 /* TrainingHistoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC0000000000000000000009 /* TrainingHistoryView.swift */; };
+		BC000000000000000000000D /* StreamingSpeech.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC000000000000000000000D /* StreamingSpeech.swift */; };
+		BC000000000000000000000F /* VoiceSynthesizer.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC000000000000000000000F /* VoiceSynthesizer.swift */; };
+		BC0000000000000000000010 /* PhononVoiceSynthesizer.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC0000000000000000000010 /* PhononVoiceSynthesizer.swift */; };
+		BC0000000000000000000011 /* FluidAudioPipeline.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC0000000000000000000011 /* FluidAudioPipeline.swift */; };
+		BC0000000000000000000016 /* OpenAITranscribeSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC0000000000000000000016 /* OpenAITranscribeSession.swift */; };
+		BC0000000000000000000012 /* CoachBrainClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC0000000000000000000012 /* CoachBrainClient.swift */; };
+		BC0000000000000000000013 /* CoachToolCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC0000000000000000000013 /* CoachToolCatalog.swift */; };
+		BC1000000000000000000013 /* CoachToolCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC0000000000000000000013 /* CoachToolCatalog.swift */; };
+		BC0000000000000000000014 /* LongitudinalMemory.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC0000000000000000000014 /* LongitudinalMemory.swift */; };
+		BC1000000000000000000014 /* LongitudinalMemory.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC0000000000000000000014 /* LongitudinalMemory.swift */; };
+		BC0000000000000000000015 /* ProviderBudgetLedger.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC0000000000000000000015 /* ProviderBudgetLedger.swift */; };
+		BC1000000000000000000015 /* ProviderBudgetLedger.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC0000000000000000000015 /* ProviderBudgetLedger.swift */; };
+		BC0000000000000000000008 /* WorkoutVoice.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC0000000000000000000008 /* WorkoutVoice.swift */; };
+		BC000000000000000000000E /* WorkoutDiagnostics.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC000000000000000000000E /* WorkoutDiagnostics.swift */; };
+		BC0000000000000000000007 /* LocalCoach.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC0000000000000000000007 /* LocalCoach.swift */; };
+		BC1000000000000000000006 /* VoiceTurnGate.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC0000000000000000000006 /* VoiceTurnGate.swift */; };
+		BC0000000000000000000006 /* VoiceTurnGate.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC0000000000000000000006 /* VoiceTurnGate.swift */; };
+		BC1000000000000000000005 /* WorkoutLanguage.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC0000000000000000000005 /* WorkoutLanguage.swift */; };
+		BC0000000000000000000005 /* WorkoutLanguage.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC0000000000000000000005 /* WorkoutLanguage.swift */; };
+		BC1000000000000000000004 /* WorkoutDatabase.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC0000000000000000000004 /* WorkoutDatabase.swift */; };
+		BC0000000000000000000004 /* WorkoutDatabase.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC0000000000000000000004 /* WorkoutDatabase.swift */; };
+		BC1000000000000000000003 /* WorkoutEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC0000000000000000000003 /* WorkoutEngine.swift */; };
+		BC0000000000000000000003 /* WorkoutEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC0000000000000000000003 /* WorkoutEngine.swift */; };
+		BC1000000000000000000002 /* StrengthTools.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC0000000000000000000002 /* StrengthTools.swift */; };
+		BC0000000000000000000002 /* StrengthTools.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC0000000000000000000002 /* StrengthTools.swift */; };
+		BC100000000000000000000B /* TrainingInsights.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC000000000000000000000B /* TrainingInsights.swift */; };
+		BC1000000000000000000001 /* TrainingData.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC0000000000000000000001 /* TrainingData.swift */; };
+		BC000000000000000000000B /* TrainingInsights.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC000000000000000000000B /* TrainingInsights.swift */; };
+		BC0000000000000000000001 /* TrainingData.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC0000000000000000000001 /* TrainingData.swift */; };
+		BC1000000000000000000000 /* CoachCommand.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC0000000000000000000000 /* CoachCommand.swift */; };
+		BC0000000000000000000000 /* CoachCommand.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC0000000000000000000000 /* CoachCommand.swift */; };
 		B00000010000000000000001 /* AtollApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000010000000000000001 /* AtollApp.swift */; };
 		B00000020000000000000002 /* FitbitHeartRateManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000020000000000000002 /* FitbitHeartRateManager.swift */; };
-		B00000030000000000000003 /* HeartRateLiveActivityManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000030000000000000003 /* HeartRateLiveActivityManager.swift */; };
-		B00000040000000000000004 /* HeartRateMonitorViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000040000000000000004 /* HeartRateMonitorViewModel.swift */; };
-		B00000050000000000000005 /* DashboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000050000000000000005 /* DashboardView.swift */; };
+		B00000030000000000000003 /* WorkoutLiveActivityManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000030000000000000003 /* WorkoutLiveActivityManager.swift */; };
+		B00000040000000000000004 /* WorkoutSessionCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000040000000000000004 /* WorkoutSessionCoordinator.swift */; };
+		B00000050000000000000005 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000050000000000000005 /* HomeView.swift */; };
 		B00000060000000000000006 /* DeviceScannerSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000060000000000000006 /* DeviceScannerSheet.swift */; };
 		B00000070000000000000007 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000070000000000000007 /* SettingsView.swift */; };
 		B00000080000000000000008 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = F00000080000000000000008 /* Assets.xcassets */; };
+		B00000090000000000000009 /* KeychainStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000400000000000000040 /* KeychainStore.swift */; };
+		B000000A000000000000000A /* HevyAPIClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000410000000000000041 /* HevyAPIClient.swift */; };
+		B000000B000000000000000B /* HevySyncService.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000420000000000000042 /* HevySyncService.swift */; };
 		B00000100000000000000010 /* FitbitBLEConstants.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000100000000000000010 /* FitbitBLEConstants.swift */; };
 		B00000110000000000000011 /* HeartRateMeasurement.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000110000000000000011 /* HeartRateMeasurement.swift */; };
 		B00000120000000000000012 /* HeartRateZone.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000120000000000000012 /* HeartRateZone.swift */; };
 		B00000130000000000000013 /* HeartRateSessionTracker.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000130000000000000013 /* HeartRateSessionTracker.swift */; };
 		B00000140000000000000014 /* LiveActivityThrottler.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000140000000000000014 /* LiveActivityThrottler.swift */; };
-		B00000150000000000000015 /* HeartRateActivityAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000150000000000000015 /* HeartRateActivityAttributes.swift */; };
+		B00000150000000000000015 /* WorkoutActivityAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000150000000000000015 /* WorkoutActivityAttributes.swift */; };
 		B00000160000000000000016 /* HeartRateZone+Color.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000160000000000000016 /* HeartRateZone+Color.swift */; };
+		B00000170000000000000017 /* WorkoutModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000170000000000000017 /* WorkoutModels.swift */; };
+		B00000180000000000000018 /* WorkoutAction.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000180000000000000018 /* WorkoutAction.swift */; };
+		B00000190000000000000019 /* WorkoutStateMachine.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000190000000000000019 /* WorkoutStateMachine.swift */; };
+		B000001A000000000000001A /* HevyModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = F000001A000000000000001A /* HevyModels.swift */; };
+		B000001B000000000000001B /* WorkoutPersistenceStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = F000001B000000000000001B /* WorkoutPersistenceStore.swift */; };
+		B000001C000000000000001C /* WorkoutActionDispatcher.swift in Sources */ = {isa = PBXBuildFile; fileRef = F000001C000000000000001C /* WorkoutActionDispatcher.swift */; };
+		B000001D000000000000001D /* WorkoutIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = F000001D000000000000001D /* WorkoutIntents.swift */; };
 		B00000200000000000000020 /* FitbitBLEConstants.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000100000000000000010 /* FitbitBLEConstants.swift */; };
 		B00000210000000000000021 /* HeartRateMeasurement.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000110000000000000011 /* HeartRateMeasurement.swift */; };
 		B00000220000000000000022 /* HeartRateZone.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000120000000000000012 /* HeartRateZone.swift */; };
 		B00000230000000000000023 /* HeartRateSessionTracker.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000130000000000000013 /* HeartRateSessionTracker.swift */; };
 		B00000240000000000000024 /* LiveActivityThrottler.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000140000000000000014 /* LiveActivityThrottler.swift */; };
-		B00000250000000000000025 /* HeartRateActivityAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000150000000000000015 /* HeartRateActivityAttributes.swift */; };
+		B00000250000000000000025 /* WorkoutActivityAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000150000000000000015 /* WorkoutActivityAttributes.swift */; };
 		B00000260000000000000026 /* HeartRateZone+Color.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000160000000000000016 /* HeartRateZone+Color.swift */; };
+		B00000270000000000000027 /* WorkoutModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000170000000000000017 /* WorkoutModels.swift */; };
+		B00000280000000000000028 /* WorkoutAction.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000180000000000000018 /* WorkoutAction.swift */; };
+		B00000290000000000000029 /* WorkoutStateMachine.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000190000000000000019 /* WorkoutStateMachine.swift */; };
+		B000002A000000000000002A /* HevyModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = F000001A000000000000001A /* HevyModels.swift */; };
+		B000002B000000000000002B /* WorkoutPersistenceStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = F000001B000000000000001B /* WorkoutPersistenceStore.swift */; };
+		B000002C000000000000002C /* WorkoutActionDispatcher.swift in Sources */ = {isa = PBXBuildFile; fileRef = F000001C000000000000001C /* WorkoutActionDispatcher.swift */; };
+		B000002D000000000000002D /* WorkoutIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = F000001D000000000000001D /* WorkoutIntents.swift */; };
 		B00000300000000000000030 /* AtollWidgetBundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000300000000000000030 /* AtollWidgetBundle.swift */; };
-		B00000310000000000000031 /* HeartRateLiveActivity.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000310000000000000031 /* HeartRateLiveActivity.swift */; };
+		B00000310000000000000031 /* WorkoutLiveActivity.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000310000000000000031 /* WorkoutLiveActivity.swift */; };
+		B00000320000000000000032 /* AtollControlWidgets.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000330000000000000033 /* AtollControlWidgets.swift */; };
 		B00000400000000000000040 /* AtollWidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = P00000020000000000000002 /* AtollWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		SP0000010000000000000003 /* ptts in Frameworks */ = {isa = PBXBuildFile; productRef = SP0000010000000000000002 /* ptts */; };
+		SP0000020000000000000003 /* FluidAudio in Frameworks */ = {isa = PBXBuildFile; productRef = SP0000020000000000000002 /* FluidAudio */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -59,11 +114,36 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		AA0100000000000000000002 /* WorkoutUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AtollUITests/WorkoutUITests.swift; sourceTree = "<group>"; };
+		AA0100000000000000000003 /* AtollUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = AtollUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		FC000000000000000000000C /* CoachSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "CoachSettings.swift"; sourceTree = "<group>"; };
+		FC000000000000000000000A /* CompanionViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "CompanionViews.swift"; sourceTree = "<group>"; };
+		FC0000000000000000000009 /* TrainingHistoryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "TrainingHistoryView.swift"; sourceTree = "<group>"; };
+		FC000000000000000000000D /* StreamingSpeech.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Voice/StreamingSpeech.swift"; sourceTree = "<group>"; };
+		FC000000000000000000000F /* VoiceSynthesizer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Voice/VoiceSynthesizer.swift"; sourceTree = "<group>"; };
+		FC0000000000000000000010 /* PhononVoiceSynthesizer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Voice/PhononVoiceSynthesizer.swift"; sourceTree = "<group>"; };
+		FC0000000000000000000011 /* FluidAudioPipeline.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Voice/FluidAudioPipeline.swift"; sourceTree = "<group>"; };
+		FC0000000000000000000016 /* OpenAITranscribeSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Voice/OpenAITranscribeSession.swift"; sourceTree = "<group>"; };
+		FC0000000000000000000012 /* CoachBrainClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "CoachBrainClient.swift"; sourceTree = "<group>"; };
+		FC0000000000000000000013 /* CoachToolCatalog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "CoachToolCatalog.swift"; sourceTree = "<group>"; };
+		FC0000000000000000000014 /* LongitudinalMemory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "LongitudinalMemory.swift"; sourceTree = "<group>"; };
+		FC0000000000000000000015 /* ProviderBudgetLedger.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ProviderBudgetLedger.swift"; sourceTree = "<group>"; };
+		FC0000000000000000000008 /* WorkoutVoice.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Voice/WorkoutVoice.swift"; sourceTree = "<group>"; };
+		FC000000000000000000000E /* WorkoutDiagnostics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "WorkoutDiagnostics.swift"; sourceTree = "<group>"; };
+		FC0000000000000000000007 /* LocalCoach.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "LocalCoach.swift"; sourceTree = "<group>"; };
+		FC0000000000000000000006 /* VoiceTurnGate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "VoiceTurnGate.swift"; sourceTree = "<group>"; };
+		FC0000000000000000000005 /* WorkoutLanguage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "WorkoutLanguage.swift"; sourceTree = "<group>"; };
+		FC0000000000000000000004 /* WorkoutDatabase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "WorkoutDatabase.swift"; sourceTree = "<group>"; };
+		FC0000000000000000000003 /* WorkoutEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "WorkoutEngine.swift"; sourceTree = "<group>"; };
+		FC0000000000000000000002 /* StrengthTools.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "StrengthTools.swift"; sourceTree = "<group>"; };
+		FC000000000000000000000B /* TrainingInsights.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "TrainingInsights.swift"; sourceTree = "<group>"; };
+		FC0000000000000000000001 /* TrainingData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "TrainingData.swift"; sourceTree = "<group>"; };
+		FC0000000000000000000000 /* CoachCommand.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "CoachCommand.swift"; sourceTree = "<group>"; };
 		F00000010000000000000001 /* AtollApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AtollApp.swift; sourceTree = "<group>"; };
 		F00000020000000000000002 /* FitbitHeartRateManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FitbitHeartRateManager.swift; sourceTree = "<group>"; };
-		F00000030000000000000003 /* HeartRateLiveActivityManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeartRateLiveActivityManager.swift; sourceTree = "<group>"; };
-		F00000040000000000000004 /* HeartRateMonitorViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeartRateMonitorViewModel.swift; sourceTree = "<group>"; };
-		F00000050000000000000005 /* DashboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardView.swift; sourceTree = "<group>"; };
+		F00000030000000000000003 /* WorkoutLiveActivityManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutLiveActivityManager.swift; sourceTree = "<group>"; };
+		F00000040000000000000004 /* WorkoutSessionCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutSessionCoordinator.swift; sourceTree = "<group>"; };
+		F00000050000000000000005 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
 		F00000060000000000000006 /* DeviceScannerSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeviceScannerSheet.swift; sourceTree = "<group>"; };
 		F00000070000000000000007 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		F00000080000000000000008 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
@@ -73,11 +153,22 @@
 		F00000120000000000000012 /* HeartRateZone.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeartRateZone.swift; sourceTree = "<group>"; };
 		F00000130000000000000013 /* HeartRateSessionTracker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeartRateSessionTracker.swift; sourceTree = "<group>"; };
 		F00000140000000000000014 /* LiveActivityThrottler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveActivityThrottler.swift; sourceTree = "<group>"; };
-		F00000150000000000000015 /* HeartRateActivityAttributes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeartRateActivityAttributes.swift; sourceTree = "<group>"; };
+		F00000150000000000000015 /* WorkoutActivityAttributes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutActivityAttributes.swift; sourceTree = "<group>"; };
 		F00000160000000000000016 /* HeartRateZone+Color.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "HeartRateZone+Color.swift"; sourceTree = "<group>"; };
+		F00000170000000000000017 /* WorkoutModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutModels.swift; sourceTree = "<group>"; };
+		F00000180000000000000018 /* WorkoutAction.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutAction.swift; sourceTree = "<group>"; };
+		F00000190000000000000019 /* WorkoutStateMachine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutStateMachine.swift; sourceTree = "<group>"; };
+		F000001A000000000000001A /* HevyModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HevyModels.swift; sourceTree = "<group>"; };
+		F000001B000000000000001B /* WorkoutPersistenceStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutPersistenceStore.swift; sourceTree = "<group>"; };
+		F000001C000000000000001C /* WorkoutActionDispatcher.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutActionDispatcher.swift; sourceTree = "<group>"; };
+		F000001D000000000000001D /* WorkoutIntents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutIntents.swift; sourceTree = "<group>"; };
 		F00000300000000000000030 /* AtollWidgetBundle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AtollWidgetBundle.swift; sourceTree = "<group>"; };
-		F00000310000000000000031 /* HeartRateLiveActivity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeartRateLiveActivity.swift; sourceTree = "<group>"; };
+		F00000310000000000000031 /* WorkoutLiveActivity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutLiveActivity.swift; sourceTree = "<group>"; };
 		F00000320000000000000032 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		F00000330000000000000033 /* AtollControlWidgets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AtollControlWidgets.swift; sourceTree = "<group>"; };
+		F00000400000000000000040 /* KeychainStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainStore.swift; sourceTree = "<group>"; };
+		F00000410000000000000041 /* HevyAPIClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HevyAPIClient.swift; sourceTree = "<group>"; };
+		F00000420000000000000042 /* HevySyncService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HevySyncService.swift; sourceTree = "<group>"; };
 		P00000010000000000000001 /* Atoll.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Atoll.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		P00000020000000000000002 /* AtollWidgetExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = AtollWidgetExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
@@ -87,6 +178,8 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				SP0000010000000000000003 /* ptts in Frameworks */,
+				SP0000020000000000000003 /* FluidAudio in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -103,10 +196,11 @@
 		G00000010000000000000001 = {
 			isa = PBXGroup;
 			children = (
+				AA0100000000000000000002 /* WorkoutUITests.swift */,
 				G00000020000000000000002 /* Atoll */,
 				G00000080000000000000008 /* AtollWidgetExtension */,
 				G00000090000000000000009 /* Shared */,
-				G00000100000000000000010 /* AtollCore */,
+				G00000100000000000000010 /* AtollCore/Sources/AtollCore */,
 				G00000990000000000000099 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -115,9 +209,17 @@
 			isa = PBXGroup;
 			children = (
 				F00000010000000000000001 /* AtollApp.swift */,
+				FC000000000000000000000D /* StreamingSpeech.swift */,
+				FC000000000000000000000F /* VoiceSynthesizer.swift */,
+				FC0000000000000000000010 /* PhononVoiceSynthesizer.swift */,
+				FC0000000000000000000011 /* FluidAudioPipeline.swift */,
+				FC0000000000000000000016 /* OpenAITranscribeSession.swift */,
+				FC0000000000000000000008 /* WorkoutVoice.swift */,
 				G00000030000000000000003 /* Bluetooth */,
 				G00000040000000000000004 /* LiveActivity */,
-				G00000050000000000000005 /* ViewModels */,
+				G00000050000000000000005 /* Coordinator */,
+				G00000070000000000000007 /* Hevy */,
+				G00000110000000000000011 /* Persistence */,
 				G00000060000000000000006 /* Views */,
 				F00000080000000000000008 /* Assets.xcassets */,
 				F00000090000000000000009 /* Info.plist */,
@@ -136,23 +238,46 @@
 		G00000040000000000000004 /* LiveActivity */ = {
 			isa = PBXGroup;
 			children = (
-				F00000030000000000000003 /* HeartRateLiveActivityManager.swift */,
+				F00000030000000000000003 /* WorkoutLiveActivityManager.swift */,
 			);
 			path = LiveActivity;
 			sourceTree = "<group>";
 		};
-		G00000050000000000000005 /* ViewModels */ = {
+		G00000050000000000000005 /* Coordinator */ = {
 			isa = PBXGroup;
 			children = (
-				F00000040000000000000004 /* HeartRateMonitorViewModel.swift */,
+				F00000040000000000000004 /* WorkoutSessionCoordinator.swift */,
+				FC000000000000000000000E /* WorkoutDiagnostics.swift */,
+				FC0000000000000000000012 /* CoachBrainClient.swift */,
+				FC0000000000000000000007 /* LocalCoach.swift */,
 			);
-			path = ViewModels;
+			path = Coordinator;
+			sourceTree = "<group>";
+		};
+		G00000070000000000000007 /* Hevy */ = {
+			isa = PBXGroup;
+			children = (
+				F00000410000000000000041 /* HevyAPIClient.swift */,
+				F00000420000000000000042 /* HevySyncService.swift */,
+			);
+			path = Hevy;
+			sourceTree = "<group>";
+		};
+		G00000110000000000000011 /* Persistence */ = {
+			isa = PBXGroup;
+			children = (
+				F00000400000000000000040 /* KeychainStore.swift */,
+			);
+			path = Persistence;
 			sourceTree = "<group>";
 		};
 		G00000060000000000000006 /* Views */ = {
 			isa = PBXGroup;
 			children = (
-				F00000050000000000000005 /* DashboardView.swift */,
+				F00000050000000000000005 /* HomeView.swift */,
+				FC000000000000000000000C /* CoachSettings.swift */,
+				FC000000000000000000000A /* CompanionViews.swift */,
+				FC0000000000000000000009 /* TrainingHistoryView.swift */,
 				F00000060000000000000006 /* DeviceScannerSheet.swift */,
 				F00000070000000000000007 /* SettingsView.swift */,
 			);
@@ -163,7 +288,8 @@
 			isa = PBXGroup;
 			children = (
 				F00000300000000000000030 /* AtollWidgetBundle.swift */,
-				F00000310000000000000031 /* HeartRateLiveActivity.swift */,
+				F00000310000000000000031 /* WorkoutLiveActivity.swift */,
+				F00000330000000000000033 /* AtollControlWidgets.swift */,
 				F00000320000000000000032 /* Info.plist */,
 			);
 			path = AtollWidgetExtension;
@@ -172,13 +298,16 @@
 		G00000090000000000000009 /* Shared */ = {
 			isa = PBXGroup;
 			children = (
-				F00000150000000000000015 /* HeartRateActivityAttributes.swift */,
+				F00000150000000000000015 /* WorkoutActivityAttributes.swift */,
 				F00000160000000000000016 /* HeartRateZone+Color.swift */,
+				F000001B000000000000001B /* WorkoutPersistenceStore.swift */,
+				F000001C000000000000001C /* WorkoutActionDispatcher.swift */,
+				F000001D000000000000001D /* WorkoutIntents.swift */,
 			);
 			path = Shared;
 			sourceTree = "<group>";
 		};
-		G00000100000000000000010 /* AtollCore */ = {
+		G00000100000000000000010 /* AtollCore/Sources/AtollCore */ = {
 			isa = PBXGroup;
 			children = (
 				F00000100000000000000010 /* FitbitBLEConstants.swift */,
@@ -186,6 +315,21 @@
 				F00000120000000000000012 /* HeartRateZone.swift */,
 				F00000130000000000000013 /* HeartRateSessionTracker.swift */,
 				F00000140000000000000014 /* LiveActivityThrottler.swift */,
+				F00000170000000000000017 /* WorkoutModels.swift */,
+				FC0000000000000000000006 /* VoiceTurnGate.swift */,
+				FC0000000000000000000005 /* WorkoutLanguage.swift */,
+				FC0000000000000000000004 /* WorkoutDatabase.swift */,
+				FC0000000000000000000003 /* WorkoutEngine.swift */,
+				FC0000000000000000000002 /* StrengthTools.swift */,
+				FC000000000000000000000B /* TrainingInsights.swift */,
+				FC0000000000000000000001 /* TrainingData.swift */,
+				FC0000000000000000000000 /* CoachCommand.swift */,
+				FC0000000000000000000013 /* CoachToolCatalog.swift */,
+				FC0000000000000000000014 /* LongitudinalMemory.swift */,
+				FC0000000000000000000015 /* ProviderBudgetLedger.swift */,
+				F00000180000000000000018 /* WorkoutAction.swift */,
+				F00000190000000000000019 /* WorkoutStateMachine.swift */,
+				F000001A000000000000001A /* HevyModels.swift */,
 			);
 			path = AtollCore/Sources/AtollCore;
 			sourceTree = "<group>";
@@ -194,6 +338,7 @@
 			isa = PBXGroup;
 			children = (
 				P00000010000000000000001 /* Atoll.app */,
+				AA0100000000000000000003 /* AtollUITests.xctest */,
 				P00000020000000000000002 /* AtollWidgetExtension.appex */,
 			);
 			name = Products;
@@ -202,6 +347,17 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		AA0100000000000000000004 /* AtollUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = AA0100000000000000000005;
+			buildPhases = (AA0100000000000000000006,);
+			buildRules = ();
+			dependencies = (AA0100000000000000000007,);
+			name = AtollUITests;
+			productName = AtollUITests;
+			productReference = AA0100000000000000000003;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
 		T00000010000000000000001 /* Atoll */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = L00000020000000000000002 /* Build configuration list for PBXNativeTarget "Atoll" */;
@@ -215,6 +371,10 @@
 			);
 			dependencies = (
 				D00000020000000000000002 /* PBXTargetDependency */,
+			);
+			packageProductDependencies = (
+				SP0000010000000000000002 /* ptts */,
+				SP0000020000000000000002 /* FluidAudio */,
 			);
 			name = Atoll;
 			productName = Atoll;
@@ -265,10 +425,15 @@
 				Base,
 			);
 			mainGroup = G00000010000000000000001;
+			packageReferences = (
+				SP0000010000000000000001 /* XCRemoteSwiftPackageReference "xn-ptts" */,
+				SP0000020000000000000001 /* XCRemoteSwiftPackageReference "FluidAudio" */,
+			);
 			productRefGroup = G00000990000000000000099 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
+				AA0100000000000000000004 /* AtollUITests */,
 				T00000010000000000000001 /* Atoll */,
 				T00000020000000000000002 /* AtollWidgetExtension */,
 			);
@@ -294,24 +459,58 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		AA0100000000000000000006 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (AA0100000000000000000001,); runOnlyForDeploymentPostprocessing = 0; };
 		S00000010000000000000001 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 				B00000010000000000000001 /* AtollApp.swift in Sources */,
 				B00000020000000000000002 /* FitbitHeartRateManager.swift in Sources */,
-				B00000030000000000000003 /* HeartRateLiveActivityManager.swift in Sources */,
-				B00000040000000000000004 /* HeartRateMonitorViewModel.swift in Sources */,
-				B00000050000000000000005 /* DashboardView.swift in Sources */,
+				B00000030000000000000003 /* WorkoutLiveActivityManager.swift in Sources */,
+				B00000040000000000000004 /* WorkoutSessionCoordinator.swift in Sources */,
+				B00000050000000000000005 /* HomeView.swift in Sources */,
 				B00000060000000000000006 /* DeviceScannerSheet.swift in Sources */,
 				B00000070000000000000007 /* SettingsView.swift in Sources */,
+				B00000090000000000000009 /* KeychainStore.swift in Sources */,
+				B000000A000000000000000A /* HevyAPIClient.swift in Sources */,
+				B000000B000000000000000B /* HevySyncService.swift in Sources */,
 				B00000100000000000000010 /* FitbitBLEConstants.swift in Sources */,
 				B00000110000000000000011 /* HeartRateMeasurement.swift in Sources */,
 				B00000120000000000000012 /* HeartRateZone.swift in Sources */,
 				B00000130000000000000013 /* HeartRateSessionTracker.swift in Sources */,
 				B00000140000000000000014 /* LiveActivityThrottler.swift in Sources */,
-				B00000150000000000000015 /* HeartRateActivityAttributes.swift in Sources */,
+				B00000150000000000000015 /* WorkoutActivityAttributes.swift in Sources */,
 				B00000160000000000000016 /* HeartRateZone+Color.swift in Sources */,
+				B00000170000000000000017 /* WorkoutModels.swift in Sources */,
+				BC000000000000000000000C /* CoachSettings.swift in Sources */,
+				BC000000000000000000000A /* CompanionViews.swift in Sources */,
+				BC0000000000000000000009 /* TrainingHistoryView.swift in Sources */,
+				BC000000000000000000000D /* StreamingSpeech.swift in Sources */,
+				BC000000000000000000000F /* VoiceSynthesizer.swift in Sources */,
+				BC0000000000000000000010 /* PhononVoiceSynthesizer.swift in Sources */,
+				BC0000000000000000000011 /* FluidAudioPipeline.swift in Sources */,
+				BC0000000000000000000016 /* OpenAITranscribeSession.swift in Sources */,
+				BC0000000000000000000008 /* WorkoutVoice.swift in Sources */,
+				BC000000000000000000000E /* WorkoutDiagnostics.swift in Sources */,
+				BC0000000000000000000012 /* CoachBrainClient.swift in Sources */,
+				BC0000000000000000000007 /* LocalCoach.swift in Sources */,
+				BC0000000000000000000006 /* VoiceTurnGate.swift in Sources */,
+				BC0000000000000000000005 /* WorkoutLanguage.swift in Sources */,
+				BC0000000000000000000004 /* WorkoutDatabase.swift in Sources */,
+				BC0000000000000000000003 /* WorkoutEngine.swift in Sources */,
+				BC0000000000000000000002 /* StrengthTools.swift in Sources */,
+				BC000000000000000000000B /* TrainingInsights.swift in Sources */,
+				BC0000000000000000000001 /* TrainingData.swift in Sources */,
+				BC0000000000000000000000 /* CoachCommand.swift in Sources */,
+				BC0000000000000000000013 /* CoachToolCatalog.swift in Sources */,
+				BC0000000000000000000014 /* LongitudinalMemory.swift in Sources */,
+				BC0000000000000000000015 /* ProviderBudgetLedger.swift in Sources */,
+				B00000180000000000000018 /* WorkoutAction.swift in Sources */,
+				B00000190000000000000019 /* WorkoutStateMachine.swift in Sources */,
+				B000001A000000000000001A /* HevyModels.swift in Sources */,
+				B000001B000000000000001B /* WorkoutPersistenceStore.swift in Sources */,
+				B000001C000000000000001C /* WorkoutActionDispatcher.swift in Sources */,
+				B000001D000000000000001D /* WorkoutIntents.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -324,16 +523,36 @@
 				B00000220000000000000022 /* HeartRateZone.swift in Sources */,
 				B00000230000000000000023 /* HeartRateSessionTracker.swift in Sources */,
 				B00000240000000000000024 /* LiveActivityThrottler.swift in Sources */,
-				B00000250000000000000025 /* HeartRateActivityAttributes.swift in Sources */,
+				B00000250000000000000025 /* WorkoutActivityAttributes.swift in Sources */,
 				B00000260000000000000026 /* HeartRateZone+Color.swift in Sources */,
+				B00000270000000000000027 /* WorkoutModels.swift in Sources */,
+				BC1000000000000000000006 /* VoiceTurnGate.swift in Sources */,
+				BC1000000000000000000005 /* WorkoutLanguage.swift in Sources */,
+				BC1000000000000000000004 /* WorkoutDatabase.swift in Sources */,
+				BC1000000000000000000003 /* WorkoutEngine.swift in Sources */,
+				BC1000000000000000000002 /* StrengthTools.swift in Sources */,
+				BC100000000000000000000B /* TrainingInsights.swift in Sources */,
+				BC1000000000000000000001 /* TrainingData.swift in Sources */,
+				BC1000000000000000000000 /* CoachCommand.swift in Sources */,
+				BC1000000000000000000013 /* CoachToolCatalog.swift in Sources */,
+				BC1000000000000000000014 /* LongitudinalMemory.swift in Sources */,
+				BC1000000000000000000015 /* ProviderBudgetLedger.swift in Sources */,
+				B00000280000000000000028 /* WorkoutAction.swift in Sources */,
+				B00000290000000000000029 /* WorkoutStateMachine.swift in Sources */,
+				B000002A000000000000002A /* HevyModels.swift in Sources */,
+				B000002B000000000000002B /* WorkoutPersistenceStore.swift in Sources */,
+				B000002C000000000000002C /* WorkoutActionDispatcher.swift in Sources */,
+				B000002D000000000000002D /* WorkoutIntents.swift in Sources */,
 				B00000300000000000000030 /* AtollWidgetBundle.swift in Sources */,
-				B00000310000000000000031 /* HeartRateLiveActivity.swift in Sources */,
+				B00000310000000000000031 /* WorkoutLiveActivity.swift in Sources */,
+				B00000320000000000000032 /* AtollControlWidgets.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
+		AA0100000000000000000007 = {isa = PBXTargetDependency; target = T00000010000000000000001; };
 		D00000020000000000000002 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			target = T00000020000000000000002 /* AtollWidgetExtension */;
@@ -342,6 +561,32 @@
 /* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
+		AA0100000000000000000009 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = 7BL336LP8G;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.mehmet.AtollUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_TARGET_NAME = Atoll;
+			};
+			name = Release;
+		};
+		AA0100000000000000000008 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = 7BL336LP8G;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.mehmet.AtollUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_TARGET_NAME = Atoll;
+			};
+			name = Debug;
+		};
 		K00000010000000000000001 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -355,7 +600,7 @@
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
 				GCC_DYNAMIC_NO_PIC = NO;
 				GCC_OPTIMIZATION_LEVEL = 0;
-				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				ONLY_ACTIVE_ARCH = YES;
 				SDKROOT = iphoneos;
@@ -377,7 +622,7 @@
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				SDKROOT = iphoneos;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SWIFT_COMPILATION_MODE = wholemodule;
@@ -394,6 +639,9 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 7BL336LP8G;
+				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = x86_64;
+				"EXCLUDED_ARCHS[sdk=macosx*]" = x86_64;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = Atoll/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -401,7 +649,7 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.atoll.heartrate;
+				PRODUCT_BUNDLE_IDENTIFIER = com.mehmet.heartrate;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRING_CATALOG = YES;
 				TARGETED_DEVICE_FAMILY = 1;
@@ -415,6 +663,9 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 7BL336LP8G;
+				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = x86_64;
+				"EXCLUDED_ARCHS[sdk=macosx*]" = x86_64;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = Atoll/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -422,7 +673,7 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.atoll.heartrate;
+				PRODUCT_BUNDLE_IDENTIFIER = com.mehmet.heartrate;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRING_CATALOG = YES;
 				TARGETED_DEVICE_FAMILY = 1;
@@ -435,6 +686,7 @@
 				APPLICATION_EXTENSION_API_ONLY = YES;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 7BL336LP8G;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = AtollWidgetExtension/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -443,7 +695,7 @@
 					"@executable_path/../../Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.atoll.heartrate.widget;
+				PRODUCT_BUNDLE_IDENTIFIER = com.mehmet.heartrate.widget;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
 				SWIFT_EMIT_LOC_STRING_CATALOG = YES;
@@ -457,6 +709,7 @@
 				APPLICATION_EXTENSION_API_ONLY = YES;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 7BL336LP8G;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = AtollWidgetExtension/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -465,7 +718,7 @@
 					"@executable_path/../../Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.atoll.heartrate.widget;
+				PRODUCT_BUNDLE_IDENTIFIER = com.mehmet.heartrate.widget;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
 				SWIFT_EMIT_LOC_STRING_CATALOG = YES;
@@ -476,6 +729,7 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
+		AA0100000000000000000005 = {isa = XCConfigurationList; buildConfigurations = (AA0100000000000000000008, AA0100000000000000000009,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
 		L00000010000000000000001 /* Build configuration list for PBXProject "Atoll" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
@@ -504,6 +758,37 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+/* Begin XCRemoteSwiftPackageReference section */
+		SP0000010000000000000001 /* XCRemoteSwiftPackageReference "xn-ptts" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/gradium-ai/xn-ptts.git";
+			requirement = {
+				kind = exactVersion;
+				version = 0.10.2;
+			};
+		};
+		SP0000020000000000000001 /* XCRemoteSwiftPackageReference "FluidAudio" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/FluidInference/FluidAudio.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 0.18.8;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		SP0000010000000000000002 /* ptts */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = SP0000010000000000000001 /* XCRemoteSwiftPackageReference "xn-ptts" */;
+			productName = ptts;
+		};
+		SP0000020000000000000002 /* FluidAudio */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = SP0000020000000000000001 /* XCRemoteSwiftPackageReference "FluidAudio" */;
+			productName = FluidAudio;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = A00000010000000000000001 /* Project object */;
 }

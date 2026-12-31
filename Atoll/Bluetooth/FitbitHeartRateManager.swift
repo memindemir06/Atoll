@@ -57,13 +57,15 @@ public final class FitbitHeartRateManager: NSObject, @unchecked Sendable {
     private let batteryLevelUUID = CBUUID(string: FitbitBLEConstants.batteryLevelCharacteristicUUID)
 
     private let queue = DispatchQueue(label: "com.atoll.ble.central", qos: .userInitiated)
-    private var centralManager: CBCentralManager!
+    private var centralManager: CBCentralManager?
+    private var scanRequested = false
 
     private var discoveredPeripherals: [UUID: CBPeripheral] = [:]
     private var discoveredMeta: [UUID: DiscoveredHeartRateDevice] = [:]
     private var activePeripheral: CBPeripheral?
     private var shouldAutoReconnect = false
     private var isScanning = false
+    private var isSessionActive = false
 
     // Main-actor callbacks consumed by HeartRateMonitorViewModel
     public var onBluetoothStatusChange: (@MainActor @Sendable (BluetoothStatus) -> Void)?
@@ -75,14 +77,24 @@ public final class FitbitHeartRateManager: NSObject, @unchecked Sendable {
 
     public override init() {
         super.init()
-        centralManager = CBCentralManager(
+        if UserDefaults.standard.string(forKey: FitbitBLEConstants.lastPeripheralUUIDKey) != nil {
+            _ = radio()
+        }
+    }
+
+    // Do not request Bluetooth permission just to log a workout without a sensor.
+    private func radio() -> CBCentralManager {
+        if let centralManager { return centralManager }
+        let manager = CBCentralManager(
             delegate: self,
             queue: queue,
             options: [
                 CBCentralManagerOptionRestoreIdentifierKey: FitbitBLEConstants.centralRestorationIdentifier,
-                CBCentralManagerOptionShowPowerAlertKey: true
+                CBCentralManagerOptionShowPowerAlertKey: false
             ]
         )
+        centralManager = manager
+        return manager
     }
 
     // MARK: - Public Controls
@@ -92,23 +104,25 @@ public final class FitbitHeartRateManager: NSObject, @unchecked Sendable {
     public func startScanning() {
         queue.async { [weak self] in
             guard let self else { return }
-            guard self.centralManager.state == .poweredOn else {
-                self.emitStatus(self.mapState(self.centralManager.state))
+            guard self.radio().state == .poweredOn else {
+                self.scanRequested = true
+                self.emitStatus(self.mapState(self.radio().state))
                 return
             }
 
+            self.scanRequested = false
             self.discoveredMeta.removeAll()
             self.discoveredPeripherals.removeAll()
 
             // 1. Check peripherals already connected to iOS (e.g., Fitbit Air via Google Health)
-            let alreadyConnected = self.centralManager.retrieveConnectedPeripherals(withServices: [self.heartRateServiceUUID])
+            let alreadyConnected = self.radio().retrieveConnectedPeripherals(withServices: [self.heartRateServiceUUID])
             for peripheral in alreadyConnected {
                 self.registerDiscovered(peripheral: peripheral, rssi: -45, alreadyConnected: true)
             }
 
             // 2. Scan for advertising 0x180D Heart Rate sensors (explicit service UUID required for background)
             self.isScanning = true
-            self.centralManager.scanForPeripherals(
+            self.radio().scanForPeripherals(
                 withServices: [self.heartRateServiceUUID],
                 options: [CBCentralManagerScanOptionAllowDuplicatesKey: false]
             )
@@ -119,8 +133,9 @@ public final class FitbitHeartRateManager: NSObject, @unchecked Sendable {
     public func stopScanning() {
         queue.async { [weak self] in
             guard let self else { return }
+            self.scanRequested = false
             if self.isScanning {
-                self.centralManager.stopScan()
+                self.radio().stopScan()
                 self.isScanning = false
             }
         }
@@ -130,13 +145,14 @@ public final class FitbitHeartRateManager: NSObject, @unchecked Sendable {
     public func connect(deviceID: UUID) {
         queue.async { [weak self] in
             guard let self else { return }
-            guard self.centralManager.state == .poweredOn else {
+            guard self.radio().state == .poweredOn else {
                 self.emitError("Bluetooth must be powered on to connect.")
                 return
             }
 
+            self.scanRequested = false
             if self.isScanning {
-                self.centralManager.stopScan()
+                self.radio().stopScan()
                 self.isScanning = false
             }
 
@@ -144,7 +160,7 @@ public final class FitbitHeartRateManager: NSObject, @unchecked Sendable {
             if let cached = self.discoveredPeripherals[deviceID] {
                 peripheral = cached
             } else {
-                peripheral = self.centralManager.retrievePeripherals(withIdentifiers: [deviceID]).first
+                peripheral = self.radio().retrievePeripherals(withIdentifiers: [deviceID]).first
             }
 
             guard let target = peripheral else {
@@ -152,37 +168,42 @@ public final class FitbitHeartRateManager: NSObject, @unchecked Sendable {
                 return
             }
 
+            self.isSessionActive = true
             self.connectInternal(target)
         }
     }
 
-    /// Attempts to reconnect to the last saved Fitbit Air peripheral if available.
-    public func reconnectLastDevice() {
+    /// Attempts to connect to the last saved Fitbit peripheral for an active workout session.
+    /// Does nothing when no saved device exists; never runs while idle.
+    public func connectForSession() {
         queue.async { [weak self] in
             guard let self else { return }
-            guard self.centralManager.state == .poweredOn else { return }
+            self.isSessionActive = true
             guard let uuidString = UserDefaults.standard.string(forKey: FitbitBLEConstants.lastPeripheralUUIDKey),
                   let uuid = UUID(uuidString: uuidString) else {
                 return
             }
 
-            if let peripheral = self.centralManager.retrievePeripherals(withIdentifiers: [uuid]).first {
+            guard self.radio().state == .poweredOn else { return }
+            if let peripheral = self.radio().retrievePeripherals(withIdentifiers: [uuid]).first {
                 self.connectInternal(peripheral)
             }
         }
     }
 
-    /// Disconnects cleanly and disables automatic background reconnection.
+    /// Disconnects cleanly and disables automatic background reconnection (returns to idle).
     public func disconnect() {
         queue.async { [weak self] in
             guard let self else { return }
+            self.isSessionActive = false
             self.shouldAutoReconnect = false
+            self.scanRequested = false
             if self.isScanning {
-                self.centralManager.stopScan()
+                self.radio().stopScan()
                 self.isScanning = false
             }
             if let peripheral = self.activePeripheral {
-                self.centralManager.cancelPeripheralConnection(peripheral)
+                self.radio().cancelPeripheralConnection(peripheral)
                 self.activePeripheral = nil
             }
             self.emitConnectionState(.disconnected, deviceName: nil)
@@ -199,7 +220,7 @@ public final class FitbitHeartRateManager: NSObject, @unchecked Sendable {
 
     private func connectInternal(_ peripheral: CBPeripheral) {
         if let existing = activePeripheral, existing.identifier != peripheral.identifier {
-            centralManager.cancelPeripheralConnection(existing)
+            radio().cancelPeripheralConnection(existing)
         }
 
         activePeripheral = peripheral
@@ -211,7 +232,7 @@ public final class FitbitHeartRateManager: NSObject, @unchecked Sendable {
         UserDefaults.standard.set(displayName, forKey: FitbitBLEConstants.lastPeripheralNameKey)
 
         emitConnectionState(.reconnecting, deviceName: displayName)
-        centralManager.connect(peripheral, options: [
+        radio().connect(peripheral, options: [
             CBConnectPeripheralOptionNotifyOnDisconnectionKey: true
         ])
     }
@@ -301,7 +322,8 @@ extension FitbitHeartRateManager: CBCentralManagerDelegate {
         emitStatus(status)
 
         if central.state == .poweredOn {
-            if let peripheral = activePeripheral, shouldAutoReconnect {
+            if scanRequested { startScanning() }
+            if isSessionActive, let peripheral = activePeripheral, shouldAutoReconnect {
                 if peripheral.state == .connected {
                     peripheral.delegate = self
                     peripheral.discoverServices([heartRateServiceUUID, batteryServiceUUID])
@@ -309,6 +331,12 @@ extension FitbitHeartRateManager: CBCentralManagerDelegate {
                     central.connect(peripheral, options: [
                         CBConnectPeripheralOptionNotifyOnDisconnectionKey: true
                     ])
+                }
+            } else if isSessionActive, activePeripheral == nil {
+                if let uuidString = UserDefaults.standard.string(forKey: FitbitBLEConstants.lastPeripheralUUIDKey),
+                   let uuid = UUID(uuidString: uuidString),
+                   let peripheral = central.retrievePeripherals(withIdentifiers: [uuid]).first {
+                    connectInternal(peripheral)
                 }
             }
         } else if central.state == .poweredOff {
@@ -322,6 +350,16 @@ extension FitbitHeartRateManager: CBCentralManagerDelegate {
             return
         }
 
+        // Only keep restored BLE connections alive if an active workout session exists on disk.
+        let hasActiveSession = WorkoutPersistenceStore.shared.loadActiveSession() != nil
+        guard hasActiveSession else {
+            shouldAutoReconnect = false
+            isSessionActive = false
+            central.cancelPeripheralConnection(restored)
+            return
+        }
+
+        isSessionActive = true
         activePeripheral = restored
         restored.delegate = self
         shouldAutoReconnect = true
@@ -347,6 +385,10 @@ extension FitbitHeartRateManager: CBCentralManagerDelegate {
     }
 
     public func centralManager(_ central: CBCentralManager, didConnect peripheral: CBPeripheral) {
+        guard isSessionActive, activePeripheral?.identifier == peripheral.identifier else {
+            central.cancelPeripheralConnection(peripheral)
+            return
+        }
         activePeripheral = peripheral
         peripheral.delegate = self
         let name = resolvedName(for: peripheral)
@@ -355,6 +397,7 @@ extension FitbitHeartRateManager: CBCentralManagerDelegate {
     }
 
     public func centralManager(_ central: CBCentralManager, didFailToConnect peripheral: CBPeripheral, error: Error?) {
+        guard isSessionActive, activePeripheral?.identifier == peripheral.identifier else { return }
         let reason = error?.localizedDescription ?? "Connection failed."
         emitError("Could not connect to \(resolvedName(for: peripheral)): \(reason)")
         if shouldAutoReconnect {
@@ -368,6 +411,7 @@ extension FitbitHeartRateManager: CBCentralManagerDelegate {
     }
 
     public func centralManager(_ central: CBCentralManager, didDisconnectPeripheral peripheral: CBPeripheral, error: Error?) {
+        guard isSessionActive, activePeripheral?.identifier == peripheral.identifier else { return }
         let name = resolvedName(for: peripheral)
         if shouldAutoReconnect, central.state == .poweredOn {
             // CoreBluetooth keeps a pending connection request alive in the background

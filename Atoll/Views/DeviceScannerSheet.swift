@@ -1,37 +1,37 @@
 import SwiftUI
 
 struct DeviceScannerSheet: View {
-    @Bindable var viewModel: HeartRateMonitorViewModel
+    @Bindable var coordinator: WorkoutSessionCoordinator
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
         NavigationStack {
             List {
-                if viewModel.bluetoothStatus != .poweredOn {
+                if coordinator.bluetoothStatus != .poweredOn {
                     Section {
-                        Label(viewModel.bluetoothStatus.message, systemImage: "exclamationmark.triangle.fill")
+                        Label(coordinator.bluetoothStatus.message, systemImage: "exclamationmark.triangle.fill")
                             .foregroundStyle(.orange)
                             .font(.subheadline)
                     }
                 }
 
                 Section {
-                    if viewModel.discoveredDevices.isEmpty {
+                    if coordinator.discoveredDevices.isEmpty {
                         HStack(spacing: 12) {
                             ProgressView()
                             VStack(alignment: .leading, spacing: 2) {
-                                Text("Scanning for Fitbit Air (BLE 0x180D)...")
+                                Text("Scanning for Fitbit HR sensor (0x180D)...")
                                     .font(.subheadline.weight(.medium))
-                                Text("Make sure Share Heart Rate is enabled in Google Health.")
+                                Text("Enable Share Heart Rate in Google Health.")
                                     .font(.caption)
                                     .foregroundStyle(.secondary)
                             }
                         }
                         .padding(.vertical, 6)
                     } else {
-                        ForEach(viewModel.discoveredDevices) { device in
+                        ForEach(coordinator.discoveredDevices) { device in
                             Button {
-                                viewModel.connect(to: device)
+                                coordinator.selectSensor(device)
                                 dismiss()
                             } label: {
                                 HStack(spacing: 12) {
@@ -53,7 +53,7 @@ struct DeviceScannerSheet: View {
                                                     .foregroundStyle(.teal)
                                             }
                                         }
-                                        Text(device.isAlreadyConnectedToSystem ? "Already paired to iPhone — tap to stream" : "Signal \(device.rssi) dBm")
+                                        Text(device.isAlreadyConnectedToSystem ? "Already paired to iPhone" : "Signal \(device.rssi) dBm")
                                             .font(.caption)
                                             .foregroundStyle(.secondary)
                                     }
@@ -70,27 +70,19 @@ struct DeviceScannerSheet: View {
                     }
                 } header: {
                     Text("Heart Rate Sensors")
-                }
-
-                Section("Fitbit Air Setup") {
-                    setupStep(number: 1, text: "Open the Google Health app on your iPhone 15.")
-                    setupStep(number: 2, text: "Tap the Devices icon (top-left) and select your Fitbit Air.")
-                    setupStep(number: 3, text: "Open Share heart rate and turn it ON.")
-                    setupStep(number: 4, text: "Enable \"Always visible\" so Atoll can reconnect automatically.")
-                    setupStep(number: 5, text: "Do not pair via iOS Settings → Bluetooth; select it right here in Atoll.")
+                } footer: {
+                    Text("Atoll only connects to your Fitbit during active workout sessions and disconnects automatically when you finish.")
                 }
             }
-            .navigationTitle("Connect Fitbit Air")
+            .navigationTitle("Select Fitbit Sensor")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
-                    Button("Close") {
-                        dismiss()
-                    }
+                    Button("Close") { dismiss() }
                 }
                 ToolbarItem(placement: .topBarTrailing) {
                     Button {
-                        viewModel.startScanning()
+                        coordinator.startScanning()
                     } label: {
                         Image(systemName: "arrow.clockwise")
                     }
@@ -98,25 +90,11 @@ struct DeviceScannerSheet: View {
                 }
             }
             .onAppear {
-                viewModel.startScanning()
+                coordinator.startScanning()
             }
             .onDisappear {
-                viewModel.stopScanning()
+                coordinator.stopScanning()
             }
         }
-    }
-
-    private func setupStep(number: Int, text: String) -> some View {
-        HStack(alignment: .top, spacing: 10) {
-            Text("\(number)")
-                .font(.caption.weight(.bold))
-                .foregroundStyle(.black)
-                .frame(width: 20, height: 20)
-                .background(Color.teal, in: Circle())
-            Text(text)
-                .font(.caption)
-                .foregroundStyle(.secondary)
-        }
-        .padding(.vertical, 2)
     }
 }

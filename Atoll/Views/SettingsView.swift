@@ -1,64 +1,176 @@
 import SwiftUI
 
 struct SettingsView: View {
-    @Bindable var viewModel: HeartRateMonitorViewModel
+    @Bindable var coordinator: WorkoutSessionCoordinator
     @Environment(\.dismiss) private var dismiss
+
+    @State private var hevyAPIKeyInput: String = ""
 
     var body: some View {
         NavigationStack {
             Form {
-                Section("Heart Rate Zones") {
-                    Stepper(value: $viewModel.maxHeartRate, in: 120...220, step: 1) {
+                CoachSettings(coordinator: coordinator)
+                Section("Strength Defaults") {
+                    Picker("Weight Unit", selection: Binding(
+                        get: { coordinator.preferences.weightUnit },
+                        set: { unit in coordinator.updatePreferences { $0.weightUnit = unit } }
+                    )) {
+                        Text("kg").tag(WeightUnit.kg)
+                        Text("lb").tag(WeightUnit.lb)
+                    }
+                    .pickerStyle(.segmented)
+
+                    Stepper(
+                        "Default Rest: \(coordinator.preferences.defaultRestSeconds)s",
+                        value: Binding(
+                            get: { coordinator.preferences.defaultRestSeconds },
+                            set: { secs in coordinator.updatePreferences { $0.defaultRestSeconds = secs } }
+                        ),
+                        in: 15...600,
+                        step: 15
+                    )
+                }
+
+                DisclosureGroup("Heart rate zones") {
+                    Stepper(
+                        value: Binding(
+                            get: { coordinator.preferences.hrZones.maxHeartRate },
+                            set: { val in
+                                coordinator.updatePreferences {
+                                    $0.hrZones = HeartRateZoneConfiguration(
+                                        maxHeartRate: val,
+                                        warmUpMinRatio: $0.hrZones.warmUpMinRatio,
+                                        fatBurnMinRatio: $0.hrZones.fatBurnMinRatio,
+                                        cardioMinRatio: $0.hrZones.cardioMinRatio,
+                                        peakMinRatio: $0.hrZones.peakMinRatio,
+                                        maximumMinRatio: $0.hrZones.maximumMinRatio
+                                    )
+                                }
+                            }
+                        ),
+                        in: 120...220,
+                        step: 1
+                    ) {
                         HStack {
                             Text("Max Heart Rate")
                             Spacer()
-                            Text("\(viewModel.maxHeartRate) BPM")
+                            Text("\(coordinator.preferences.hrZones.maxHeartRate) BPM")
                                 .monospacedDigit()
                                 .foregroundStyle(.secondary)
                         }
                     }
 
+                    zoneRatioStepper("Z2 Fat Burn Min", ratio: coordinator.preferences.hrZones.fatBurnMinRatio) { newVal in
+                        coordinator.updatePreferences {
+                            $0.hrZones = HeartRateZoneConfiguration(
+                                maxHeartRate: $0.hrZones.maxHeartRate,
+                                warmUpMinRatio: $0.hrZones.warmUpMinRatio,
+                                fatBurnMinRatio: newVal,
+                                cardioMinRatio: $0.hrZones.cardioMinRatio,
+                                peakMinRatio: $0.hrZones.peakMinRatio,
+                                maximumMinRatio: $0.hrZones.maximumMinRatio
+                            )
+                        }
+                    }
+
+                    zoneRatioStepper("Z3 Cardio Min", ratio: coordinator.preferences.hrZones.cardioMinRatio) { newVal in
+                        coordinator.updatePreferences {
+                            $0.hrZones = HeartRateZoneConfiguration(
+                                maxHeartRate: $0.hrZones.maxHeartRate,
+                                warmUpMinRatio: $0.hrZones.warmUpMinRatio,
+                                fatBurnMinRatio: $0.hrZones.fatBurnMinRatio,
+                                cardioMinRatio: newVal,
+                                peakMinRatio: $0.hrZones.peakMinRatio,
+                                maximumMinRatio: $0.hrZones.maximumMinRatio
+                            )
+                        }
+                    }
+
+                    zoneRatioStepper("Z4 Peak Min", ratio: coordinator.preferences.hrZones.peakMinRatio) { newVal in
+                        coordinator.updatePreferences {
+                            $0.hrZones = HeartRateZoneConfiguration(
+                                maxHeartRate: $0.hrZones.maxHeartRate,
+                                warmUpMinRatio: $0.hrZones.warmUpMinRatio,
+                                fatBurnMinRatio: $0.hrZones.fatBurnMinRatio,
+                                cardioMinRatio: $0.hrZones.cardioMinRatio,
+                                peakMinRatio: newVal,
+                                maximumMinRatio: $0.hrZones.maximumMinRatio
+                            )
+                        }
+                    }
+
                     ForEach(HeartRateZone.allCases.filter { $0 != .resting }, id: \.self) { zone in
+                        let range = coordinator.preferences.hrZones.bpmRange(for: zone)
                         HStack {
                             Circle()
                                 .fill(zone.tintColor)
-                                .frame(width: 10, height: 10)
-                            Text(zone.title)
+                                .frame(width: 9, height: 9)
+                            Text("\(zone.shortLabel) · \(zone.title)")
                             Spacer()
-                            Text(zoneRangeText(for: zone))
+                            Text("\(range.lowerBound)–\(range.upperBound) BPM")
                                 .font(.caption.monospacedDigit())
                                 .foregroundStyle(.secondary)
                         }
                     }
                 }
 
-                Section("Dynamic Island & Display") {
-                    Toggle("Auto-start Dynamic Island on connect", isOn: $viewModel.autoStartDynamicIsland)
-                    Toggle("Keep screen awake while streaming", isOn: $viewModel.keepScreenAwake)
-                }
-
-                Section("Device") {
-                    if let savedName = viewModel.savedDeviceName {
+                Section("Sensor & Display") {
+                    if let savedName = coordinator.savedSensorName {
                         HStack {
-                            Text("Saved Sensor")
+                            Text("Saved Fitbit")
                             Spacer()
                             Text(savedName)
                                 .foregroundStyle(.secondary)
                         }
                         Button("Forget Saved Device", role: .destructive) {
-                            viewModel.forgetSavedDevice()
+                            coordinator.forgetSavedSensor()
                         }
                     } else {
-                        Text("No Fitbit Air saved yet")
+                        Text("No Fitbit paired yet")
                             .foregroundStyle(.secondary)
                     }
+
+                    Toggle("Keep screen awake during workout", isOn: Binding(
+                        get: { coordinator.preferences.keepScreenAwake },
+                        set: { val in coordinator.updatePreferences { $0.keepScreenAwake = val } }
+                    ))
+
+                    #if targetEnvironment(simulator)
+                    Toggle("Simulator Demo HR Stream", isOn: Binding(
+                        get: { coordinator.isDemoModeEnabled },
+                        set: { coordinator.setDemoMode($0) }
+                    ))
+                    #endif
                 }
 
-                Section("Testing") {
-                    Toggle("Simulator Demo Mode", isOn: Binding(
-                        get: { viewModel.isDemoModeActive },
-                        set: { _ in viewModel.toggleDemoMode() }
-                    ))
+                DisclosureGroup("Optional Hevy sync") {
+                Section {
+                    SecureField("Hevy Pro API Key", text: $hevyAPIKeyInput)
+                        .textContentType(.password)
+                        .autocorrectionDisabled()
+                        .textInputAutocapitalization(.never)
+
+                    Button("Save Key & Sync Routines") {
+                        coordinator.saveHevyAPIKey(hevyAPIKeyInput)
+                        Task { await coordinator.refreshHevyLibrary() }
+                    }
+                    .disabled(hevyAPIKeyInput.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty && !coordinator.isHevyConfigured)
+
+                    if coordinator.isHevyConfigured {
+                        HStack {
+                            Text("Cached Library")
+                            Spacer()
+                            Text("\(coordinator.cachedRoutines.count) routines · \(coordinator.cachedTemplates.count) exercises")
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
+                        }
+                    }
+                } header: {
+                    Text("Hevy Integration")
+                } footer: {
+                    Text("Stored securely in iOS Keychain. Generate your API key in Hevy web settings.")
+                }
+
                 }
             }
             .navigationTitle("Settings")
@@ -68,24 +180,22 @@ struct SettingsView: View {
                     Button("Done") { dismiss() }
                 }
             }
+            .onAppear {
+                hevyAPIKeyInput = coordinator.currentHevyAPIKey()
+            }
         }
     }
 
-    private func zoneRangeText(for zone: HeartRateZone) -> String {
-        let maxHR = Double(viewModel.maxHeartRate)
-        switch zone {
-        case .resting:
-            return "< \(Int(maxHR * 0.50))"
-        case .warmUp:
-            return "\(Int(maxHR * 0.50))–\(Int(maxHR * 0.60) - 1) BPM"
-        case .fatBurn:
-            return "\(Int(maxHR * 0.60))–\(Int(maxHR * 0.70) - 1) BPM"
-        case .cardio:
-            return "\(Int(maxHR * 0.70))–\(Int(maxHR * 0.80) - 1) BPM"
-        case .peak:
-            return "\(Int(maxHR * 0.80))–\(Int(maxHR * 0.90) - 1) BPM"
-        case .maximum:
-            return "\(Int(maxHR * 0.90))+ BPM"
-        }
+    private func zoneRatioStepper(_ title: String, ratio: Double, onChange: @escaping (Double) -> Void) -> some View {
+        Stepper(
+            "\(title): \(Int((ratio * 100).rounded()))%",
+            value: Binding(
+                get: { Int((ratio * 100).rounded()) },
+                set: { onChange(Double($0) / 100.0) }
+            ),
+            in: 45...95,
+            step: 5
+        )
+        .font(.subheadline)
     }
 }

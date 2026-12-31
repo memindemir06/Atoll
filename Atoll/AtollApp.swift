@@ -2,14 +2,18 @@ import SwiftUI
 
 @main
 struct AtollApp: App {
-    @State private var viewModel = HeartRateMonitorViewModel()
+    @State private var coordinator = WorkoutSessionCoordinator()
+    @Environment(\.scenePhase) private var scenePhase
 
     var body: some Scene {
         WindowGroup {
-            DashboardView(viewModel: viewModel)
+            HomeView(coordinator: coordinator)
                 .preferredColorScheme(.dark)
                 .onOpenURL { url in
-                    viewModel.handleDeepLink(url)
+                    coordinator.handleDeepLink(url)
+                }
+                .onChange(of: scenePhase) { _, newPhase in
+                    coordinator.handleScenePhaseChange(newPhase)
                 }
         }
     }

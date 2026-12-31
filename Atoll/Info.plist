@@ -35,6 +35,10 @@
 	<true/>
 	<key>NSBluetoothAlwaysUsageDescription</key>
 	<string>Atoll uses Bluetooth Low Energy to connect to your Fitbit Air and display your live heart rate on the Dynamic Island.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Use the microphone for hands-free workout commands when you turn voice on, including with your screen locked.</string>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>Atoll recognises your workout commands on this iPhone. Audio is not saved or sent to a server.</string>
 	<key>NSSupportsLiveActivities</key>
 	<true/>
 	<key>NSSupportsLiveActivitiesFrequentUpdates</key>
@@ -42,6 +46,7 @@
 	<key>UIBackgroundModes</key>
 	<array>
 		<string>bluetooth-central</string>
+		<string>audio</string>
 	</array>
 	<key>UILaunchScreen</key>
 	<dict>
